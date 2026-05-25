@@ -189,7 +189,7 @@ Page({
     wx.vibrateShort({ type: 'medium' });
 
     wx.redirectTo({
-      url: `/pages/result/result?clicks=${clicks}&time=${totalTime}&cps=${cps}&level=${speedLevel.level}&color=${speedLevel.color}&emoji=${speedLevel.emoji}`
+      url: `/pages/result/result?clicks=${clicks}&time=${totalTime}&cps=${cps}&level=${speedLevel.level}&color=${speedLevel.color}`
     });
   },
 
@@ -207,7 +207,6 @@ Page({
       cps,
       level: speedLevel.level,
       color: speedLevel.color,
-      emoji: speedLevel.emoji,
       date: this.formatDate(new Date()),
       mode: 'scene'
     };

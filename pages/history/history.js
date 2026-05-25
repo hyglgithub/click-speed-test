@@ -4,8 +4,7 @@ Page({
     isEmpty: true,
     bestScore: 0,
     bestCPS: 0,
-    bestLevel: '',
-    bestEmoji: ''
+    bestLevel: ''
   },
 
   onLoad() {
@@ -21,7 +20,6 @@ Page({
     let bestScore = 0;
     let bestCPS = 0;
     let bestLevel = '';
-    let bestEmoji = '';
 
     if (historyList.length > 0) {
       historyList.forEach(item => {
@@ -31,7 +29,6 @@ Page({
         if (item.cps > bestCPS) {
           bestCPS = item.cps;
           bestLevel = item.level;
-          bestEmoji = item.emoji;
         }
       });
     }
@@ -41,8 +38,7 @@ Page({
       isEmpty: historyList.length === 0,
       bestScore,
       bestCPS,
-      bestLevel,
-      bestEmoji
+      bestLevel
     });
   },
 
@@ -58,8 +54,7 @@ Page({
             isEmpty: true,
             bestScore: 0,
             bestCPS: 0,
-            bestLevel: '',
-            bestEmoji: ''
+            bestLevel: ''
           });
           wx.showToast({
             title: '已清空',
