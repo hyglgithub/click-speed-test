@@ -1,0 +1,41 @@
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">测试你的手速有多快！</text>
+  </view>
+
+  <!-- 时间选择 -->
+  <view class="time-selector">
+    <text class="selector-label">选择测试时间</text>
+    <view class="time-options">
+      <view class="time-option {{selectedTime === 5 ? 'active' : ''}}" bind:tap="selectTime" data-time="5">
+        <text class="time-num">5</text>
+        <text class="time-unit">秒</text>
+      </view>
+      <view class="time-option {{selectedTime === 10 ? 'active' : ''}}" bind:tap="selectTime" data-time="10">
+        <text class="time-num">10</text>
+        <text class="time-unit">秒</text>
+      </view>
+      <view class="time-option {{selectedTime === 15 ? 'active' : ''}}" bind:tap="selectTime" data-time="15">
+        <text class="time-num">15</text>
+        <text class="time-unit">秒</text>
+      </view>
+      <view class="time-option {{selectedTime === 30 ? 'active' : ''}}" bind:tap="selectTime" data-time="30">
+        <text class="time-num">30</text>
+        <text class="time-unit">秒</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 开始按钮 -->
+  <button class="btn-start" bind:tap="startGame">开始测试</button>
+
+  <!-- 场景模式按钮 -->
+  <button class="btn-scene" bind:tap="startSceneGame">场景模式</button>
+
+  <!-- 历史记录入口 -->
+  <view class="history-entry" bind:tap="viewHistory">
+    <text class="history-text">历史记录</text>
+    <text class="history-arrow">›</text>
+  </view>
+</view>

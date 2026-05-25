@@ -1,0 +1,55 @@
+<view class="container">
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{isEmpty}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无历史记录</text>
+    <text class="empty-hint">完成一次测试后会自动保存</text>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <view class="history-list" wx:else>
+    <view class="list-header">
+      <text class="list-title">测试记录</text>
+      <text class="clear-btn" bind:tap="clearHistory">清空</text>
+    </view>
+
+    <scroll-view scroll-y class="scroll-area">
+      <!-- 最佳记录 -->
+      <view class="best-card" wx:if="{{bestScore > 0}}">
+        <view class="best-crown">👑</view>
+        <view class="best-label">最高记录</view>
+        <view class="best-main">
+          <image class="best-icon" src="/images/levels/{{bestLevel}}.png" mode="aspectFit"/>
+          <view class="best-info">
+            <text class="best-level" style="color: #ff6b00">{{bestLevel}}</text>
+            <view class="best-cps-row">
+              <text class="best-cps">{{bestCPS}}</text>
+              <text class="best-cps-unit">CPS</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 普通记录 -->
+      <view class="record-item" wx:for="{{historyList}}" wx:key="id">
+        <view class="record-main">
+          <image class="record-icon" src="/images/levels/{{item.level}}.png" mode="aspectFit"/>
+          <view class="record-info">
+            <view class="record-top">
+              <text class="record-level" style="color: {{item.color}}">{{item.level}}</text>
+              <text class="record-cps">{{item.cps}} CPS</text>
+            </view>
+            <view class="record-bottom">
+              <text class="record-clicks">{{item.clicks}} 次</text>
+              <text class="record-time">{{item.totalTime}}秒</text>
+              <text class="record-date">{{item.date}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="record-delete" catch:tap="deleteRecord" data-id="{{item.id}}">
+          <text class="delete-icon">×</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>
